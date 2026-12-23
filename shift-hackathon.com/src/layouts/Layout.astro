@@ -40,9 +40,9 @@ const graph: JsonLd[] = [
 const jsonLdGraph = { '@context': 'https://schema.org', '@graph': graph };
 
 // PostHog only loads in a production build, and only when a key is set — never in `astro dev`.
-// `import.meta.env.PROD` is true for every `astro build`, including Vercel preview deploys, so the
+// `import.meta.env.PROD` is true for every `astro build`, including Cloudflare preview builds, so the
 // actual guard against preview traffic is to set PUBLIC_POSTHOG_KEY on the Production environment
-// only in Vercel (see CLAUDE.md "Tracking").
+// only in Cloudflare (see CLAUDE.md "Tracking").
 const POSTHOG_KEY = import.meta.env.PROD ? import.meta.env.PUBLIC_POSTHOG_KEY : undefined;
 // Both api_host and ui_host go through the naomakers.com reverse proxy in front of PostHog Cloud:
 // ingestion avoids ad-blockers, and the proxy must also relay /static/* (the array.js loader

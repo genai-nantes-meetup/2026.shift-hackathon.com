@@ -31,7 +31,7 @@ Astro website.
 
 Astro website.
 
-`shift-hackathon.com/` is currently deployed via Vercel (auto-deploys on push to `main`).
+`shift-hackathon.com/` is currently deployed on Cloudflare Workers (auto-deploys on push to `main`).
 
 ### Content data: `shift-hackathon.com/src/data/`
 
