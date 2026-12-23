@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import { SITE_URL } from './src/data/site.ts';
@@ -9,6 +10,10 @@ export default defineConfig({
   // Inline all page CSS instead of a separate <link> — the site ships only a few KB of CSS per
   // page, so inlining removes a render-blocking request entirely (was costing ~300ms of LCP).
   build: { inlineStylesheets: 'always' },
+  // Images are optimized at build time: no runtime Images binding is needed.
+  adapter: cloudflare({ imageService: 'compile' }),
+  // The adapter otherwise adds a SESSION KV binding; the site has no sessions.
+  session: false,
   integrations: [
     react(),
     sitemap({
