@@ -2,7 +2,13 @@ import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
-import { SITE_URL } from './src/data/site.ts';
+import { loadEnv } from 'vite';
+import { DEFAULT_SITE_URL } from './src/data/site.ts';
+
+// The SITE_URL variable (build variable or .env) overrides the public URL, e.g. for a preview.
+const SITE_URL = (
+  loadEnv('production', process.cwd(), 'SITE_').SITE_URL || DEFAULT_SITE_URL
+).replace(/\/+$/, '');
 
 export default defineConfig({
   site: SITE_URL,

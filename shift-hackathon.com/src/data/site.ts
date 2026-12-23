@@ -1,6 +1,10 @@
 import { EDITION } from './edition';
 
-export const SITE_URL = 'https://shift-hackathon.com';
+export const DEFAULT_SITE_URL = 'https://shift-hackathon.com';
+
+// Follows the `site` of astro.config.mjs, which the SITE_URL variable can override.
+// `import.meta.env` is absent when astro.config.mjs itself imports this module.
+export const SITE_URL: string = import.meta.env?.SITE || DEFAULT_SITE_URL;
 
 export const canonicalFor = (path: string) => `${SITE_URL}${path}`;
 
